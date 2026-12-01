@@ -3,350 +3,55 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sociology Quiz App</title>
-
+<title>Quiz Website</title>
+ 
 <style>
 body{
-font-family:Arial,sans-serif;
-background:#f4f4f4;
-max-width:900px;
-margin:auto;
-padding:20px;
+font-family:Arial;
+background:#f5f5f5;
+text-align:center;
+padding:30px;
 }
-
-.card{
-background:white;
-padding:20px;
-border-radius:10px;
-box-shadow:0 0 10px rgba(0,0,0,.2);
-}
-
+ 
 button{
-width:100%;
-padding:12px;
-margin-top:8px;
-border:none;
-border-radius:5px;
+width:250px;
+padding:15px;
+margin:10px;
+font-size:18px;
 cursor:pointer;
-font-size:16px;
-}
-
-.option{
-background:#eee;
-}
-
-.option:hover{
-background:#ddd;
-}
-
-.selected{
-background:green !important;
-color:white;
-}
-
-#nextBtn{
-background:#0078ff;
-color:white;
-}
-
-.review{
-background:#ffeaea;
-border:1px solid red;
-border-radius:8px;
-padding:10px;
-margin-top:10px;
-}
-
-.badge{
-display:inline-block;
-padding:8px 12px;
-margin:5px;
-background:red;
-color:white;
-text-decoration:none;
-border-radius:5px;
-}
-
-html{
-scroll-behavior:smooth;
 }
 </style>
+ 
 </head>
-
 <body>
-
-<div class="card" id="app">
-
-<h1>📚 Sociology Quiz</h1>
-
-<h3 id="progress"></h3>
-
-<h2 id="question"></h2>
-
-<div id="options"></div>
-
-<button id="nextBtn">Next</button>
-
-</div>
-
-<script>
-
-const questions = [
-
-{
-question:"সমাজবিজ্ঞানের জনক কে?",
-options:["কার্ল মার্কস","অগাস্ট কোঁত","ম্যাক্স ওয়েবার","স্পেন্সার"],
-answer:"অগাস্ট কোঁত"
-},
-
-{
-question:"Sociology শব্দটি প্রথম ব্যবহার করেন কে?",
-options:["অগাস্ট কোঁত","দুর্খাইম","গিডিংস","মার্কস"],
-answer:"অগাস্ট কোঁত"
-},
-
-{
-question:"Socius শব্দের অর্থ কী?",
-options:["রাষ্ট্র","সমাজ","বিজ্ঞান","সংস্কৃতি"],
-answer:"সমাজ"
-},
-
-{
-question:"Logos শব্দের অর্থ কী?",
-options:["বিজ্ঞান","রাষ্ট্র","পরিবার","শক্তি"],
-answer:"বিজ্ঞান"
-},
-
-{
-question:"সমাজবিজ্ঞান কোন ধরনের বিজ্ঞান?",
-options:["ভৌত বিজ্ঞান","সামাজিক বিজ্ঞান","জীববিজ্ঞান","প্রাকৃতিক বিজ্ঞান"],
-answer:"সামাজিক বিজ্ঞান"
-},
-
-{
-question:"ফরাসি বিপ্লব সংঘটিত হয় কত সালে?",
-options:["1776","1789","1848","1917"],
-answer:"1789"
-},
-
-{
-question:"শিল্পবিপ্লব প্রথম কোথায় শুরু হয়?",
-options:["ফ্রান্স","ইংল্যান্ড","জার্মানি","ইতালি"],
-answer:"ইংল্যান্ড"
-},
-
-{
-question:"Observation এর বাংলা কী?",
-options:["পর্যবেক্ষণ","জরিপ","সাক্ষাৎকার","অনুমান"],
-answer:"পর্যবেক্ষণ"
-},
-
-{
-question:"Interview অর্থ কী?",
-options:["প্রশ্নমালা","সাক্ষাৎকার","জরিপ","নমুনায়ন"],
-answer:"সাক্ষাৎকার"
-},
-
-{
-question:"Survey অর্থ কী?",
-options:["জরিপ","বিশ্লেষণ","উপাত্ত","সাক্ষাৎকার"],
-answer:"জরিপ"
-},
-
-{
-question:"Questionnaire এর বাংলা কী?",
-options:["প্রশ্নমালা","জরিপ","নমুনা","উপাত্ত"],
-answer:"প্রশ্নমালা"
-},
-
-{
-question:"Sampling অর্থ কী?",
-options:["নমুনায়ন","বিশ্লেষণ","জরিপ","পর্যবেক্ষণ"],
-answer:"নমুনায়ন"
-},
-
-{
-question:"Objectivity অর্থ কী?",
-options:["পক্ষপাত","নিরপেক্ষতা","আবেগ","বিশ্বাস"],
-answer:"নিরপেক্ষতা"
-},
-
-{
-question:"Hypothesis এর বাংলা কী?",
-options:["উপাত্ত","অনুমান","গবেষণা","জরিপ"],
-answer:"অনুমান"
-},
-
-{
-question:"Data এর বাংলা কী?",
-options:["উপাত্ত","প্রতিবেদন","বিশ্লেষণ","নমুনা"],
-answer:"উপাত্ত"
-},
-
-{
-question:"সমাজবিজ্ঞানের সাথে সবচেয়ে ঘনিষ্ঠ সম্পর্ক কোন শাস্ত্রের?",
-options:["নৃবিজ্ঞান","রসায়ন","পদার্থবিজ্ঞান","গণিত"],
-answer:"নৃবিজ্ঞান"
-},
-
-{
-question:"রাষ্ট্রবিজ্ঞান কী নিয়ে আলোচনা করে?",
-options:["রাষ্ট্র","সমাজ","পরিবার","সংস্কৃতি"],
-answer:"রাষ্ট্র"
-},
-
-{
-question:"ইতিহাস কী নিয়ে আলোচনা করে?",
-options:["অতীত ঘটনা","ভবিষ্যৎ","অর্থনীতি","পরিবেশ"],
-answer:"অতীত ঘটনা"
-},
-
-{
-question:"অর্থনীতি কী নিয়ে আলোচনা করে?",
-options:["অর্থনৈতিক কার্যাবলি","রাষ্ট্র","ধর্ম","সংস্কৃতি"],
-answer:"অর্থনৈতিক কার্যাবলি"
-},
-
-{
-question:"গিডিংসের মতে সমাজবিজ্ঞান হলো?",
-options:["সমাজের বৈজ্ঞানিক অধ্যয়ন","রাষ্ট্রের বিজ্ঞান","অর্থনীতির বিজ্ঞান","সংস্কৃতির বিজ্ঞান"],
-answer:"সমাজের বৈজ্ঞানিক অধ্যয়ন"
-}
-
-];
-
-let current=0;
-let score=0;
-let selected="";
-let wrongAnswers=[];
-
-function loadQuestion(){
-
-document.getElementById("progress").innerHTML=
-`প্রশ্ন ${current+1} / ${questions.length}`;
-
-document.getElementById("question").innerHTML=
-questions[current].question;
-
-let html="";
-
-questions[current].options.forEach(option=>{
-html+=`
-<button
-class="option"
-onclick="selectAnswer(this,'${option}')">
-${option}
-</button>`;
-});
-
-document.getElementById("options").innerHTML=html;
-}
-
-function selectAnswer(btn,ans){
-
-selected=ans;
-
-document.querySelectorAll(".option")
-.forEach(b=>b.classList.remove("selected"));
-
-btn.classList.add("selected");
-}
-
-document.getElementById("nextBtn")
-.addEventListener("click",()=>{
-
-if(selected===""){
-alert("উত্তর নির্বাচন করো");
-return;
-}
-
-if(selected===questions[current].answer){
-score++;
-}else{
-wrongAnswers.push({
-questionNumber:current+1,
-question:questions[current].question,
-yourAnswer:selected,
-correctAnswer:questions[current].answer
-});
-}
-
-selected="";
-current++;
-
-if(current<questions.length){
-loadQuestion();
-}else{
-showResult();
-}
-
-});
-
-function showResult(){
-
-let percent=
-((score/questions.length)*100).toFixed(2);
-
-let grade="F";
-
-if(percent>=80) grade="A+";
-else if(percent>=70) grade="A";
-else if(percent>=60) grade="A-";
-else if(percent>=50) grade="B";
-
-let wrongLinks="";
-let reviewHTML="";
-
-wrongAnswers.forEach(item=>{
-
-wrongLinks+=`
-<a class="badge"
-href="#q${item.questionNumber}">
-#${item.questionNumber}
-</a>`;
-
-reviewHTML+=`
-<div class="review" id="q${item.questionNumber}">
-<h3>প্রশ্ন ${item.questionNumber}</h3>
-<p><b>${item.question}</b></p>
-<p style="color:red">
-❌ তোমার উত্তর:
-${item.yourAnswer}
-</p>
-<p style="color:green">
-✅ সঠিক উত্তর:
-${item.correctAnswer}
-</p>
-</div>`;
-});
-
-document.getElementById("app").innerHTML=`
-
-<h1>🎉 Quiz Finished</h1>
-
-<h2>✅ Correct: ${score}</h2>
-<h2>❌ Wrong: ${wrongAnswers.length}</h2>
-<h2>📊 Score: ${percent}%</h2>
-<h2>🏆 Grade: ${grade}</h2>
-
-<hr>
-
-<h2>ভুল প্রশ্ন নম্বর</h2>
-
-${wrongLinks || "কোনো ভুল নেই ✅"}
-
-<hr>
-
-<h2>Wrong Answer Review</h2>
-
-${reviewHTML || "<h3>সব উত্তর সঠিক 🔥</h3>"}
-
-`;
-}
-
-loadQuestion();
-
-</script>
-
+ 
+<h1>📚 Quiz Website</h1>
+ 
+<h2>Subject নির্বাচন করো</h2>
+ 
+<button>সমাজবিজ্ঞান</button>
+ 
+<br>
+ 
+<button>পৌরনীতি</button>
+ 
 </body>
 </html>
+Step 2
+
+Commit changes চাপো।
+
+Step 3
+
+GitHub Pages লিংক খুলে দেখো।
+
+যদি দেখো:
+
+Plain Text
+📚 Quiz Website
+ 
+Subject নির্বাচন করো
+ 
+[সমাজবিজ্ঞান]
+ 
+[পৌরনীতি]
