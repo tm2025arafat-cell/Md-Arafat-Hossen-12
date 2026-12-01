@@ -1,20 +1,334 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arafat Quiz</title>
+<title>Sociology Quiz</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#f4f4f4;
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+
+button{
+width:100%;
+padding:12px;
+margin-top:8px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+font-size:16px;
+}
+
+.option{
+background:#eee;
+}
+
+.option:hover{
+background:#ddd;
+}
+
+.selected{
+background:green !important;
+color:white;
+}
+
+#nextBtn{
+background:#0078ff;
+color:white;
+}
+
+.review{
+background:#ffeaea;
+border:1px solid red;
+border-radius:8px;
+padding:10px;
+margin-top:10px;
+}
+
+.badge{
+display:inline-block;
+padding:8px 12px;
+margin:5px;
+background:red;
+color:white;
+text-decoration:none;
+border-radius:5px;
+}
+
+html{
+scroll-behavior:smooth;
+}
+</style>
 </head>
 
 <body>
 
-<h1>🎉 Arafat's Sociology Quiz</h1>
+<div class="card" id="app">
 
-<p>GitHub Pages সফলভাবে কাজ করছে।</p>
+<h1>📚 Sociology Quiz</h1>
 
-<button onclick="alert('Hello Arafat!')">
-Click Me
+<h3 id="progress"></h3>
+
+<h2 id="question"></h2>
+
+<div id="options"></div>
+
+<button id="nextBtn">
+Next
 </button>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+question:"সমাজবিজ্ঞানের জনক কে?",
+options:["কার্ল মার্কস","অগাস্ট কোঁত","ম্যাক্স ওয়েবার","স্পেন্সার"],
+answer:"অগাস্ট কোঁত"
+},
+
+{
+question:"Sociology শব্দটি প্রথম ব্যবহার করেন কে?",
+options:["অগাস্ট কোঁত","গিডিংস","দুর্খাইম","মার্কস"],
+answer:"অগাস্ট কোঁত"
+},
+
+{
+question:"Socius শব্দের অর্থ কী?",
+options:["রাষ্ট্র","সমাজ","বিজ্ঞান","সংস্কৃতি"],
+answer:"সমাজ"
+},
+
+{
+question:"Logos শব্দের অর্থ কী?",
+options:["রাষ্ট্র","বিজ্ঞান","পরিবার","শক্তি"],
+answer:"বিজ্ঞান"
+},
+
+{
+question:"Observation এর বাংলা কী?",
+options:["জরিপ","পর্যবেক্ষণ","উপাত্ত","সাক্ষাৎকার"],
+answer:"পর্যবেক্ষণ"
+}
+
+];
+
+// এখানে আরও ৯৫টি প্রশ্ন যোগ করবে
+
+let current=0;
+let score=0;
+let selected="";
+let wrongAnswers=[];
+
+function loadQuestion(){
+
+document.getElementById("progress").innerHTML=
+`প্রশ্ন ${current+1} / ${questions.length}`;
+
+document.getElementById("question").innerHTML=
+questions[current].question;
+
+let html="";
+
+questions[current].options.forEach(option=>{
+
+html+=`
+<button
+class="option"
+onclick="selectAnswer(this,'${option}')">
+${option}
+</button>
+`;
+
+});
+
+document.getElementById("options").innerHTML=
+html;
+
+}
+
+function selectAnswer(btn,ans){
+
+selected=ans;
+
+document
+.querySelectorAll(".option")
+.forEach(b=>b.classList.remove("selected"));
+
+btn.classList.add("selected");
+}
+
+document
+.getElementById("nextBtn")
+.addEventListener("click",()=>{
+
+if(selected===""){
+alert("উত্তর নির্বাচন করো");
+return;
+}
+
+if(selected===questions[current].answer){
+
+score++;
+
+}else{
+
+wrongAnswers.push({
+
+questionNumber:current+1,
+
+question:questions[current].question,
+
+yourAnswer:selected,
+
+correctAnswer:
+questions[current].answer
+
+});
+
+}
+
+selected="";
+
+current++;
+
+if(current<questions.length){
+
+loadQuestion();
+
+}else{
+
+showResult();
+
+}
+
+});
+
+function showResult(){
+
+let percent=
+((score/questions.length)*100)
+.toFixed(2);
+
+let grade="F";
+
+if(percent>=80) grade="A+";
+else if(percent>=70) grade="A";
+else if(percent>=60) grade="A-";
+else if(percent>=50) grade="B";
+
+let wrongLinks="";
+
+wrongAnswers.forEach(item=>{
+
+wrongLinks+=`
+<a
+class="badge"
+href="#q${item.questionNumber}">
+#${item.questionNumber}
+</a>
+`;
+
+});
+
+let reviewHTML="";
+
+wrongAnswers.forEach(item=>{
+
+reviewHTML+=`
+
+<div
+class="review"
+id="q${item.questionNumber}">
+
+<h3>
+প্রশ্ন নং
+${item.questionNumber}
+</h3>
+
+<p>
+<b>প্রশ্ন:</b>
+${item.question}
+</p>
+
+<p style="color:red">
+❌ তোমার উত্তর:
+${item.yourAnswer}
+</p>
+
+<p style="color:green">
+✅ সঠিক উত্তর:
+${item.correctAnswer}
+</p>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("app").innerHTML=
+`
+
+<h1>🎉 Quiz Finished</h1>
+
+<h2>
+✅ Correct:
+${score}
+</h2>
+
+<h2>
+❌ Wrong:
+${wrongAnswers.length}
+</h2>
+
+<h2>
+📊 Score:
+${percent}%
+</h2>
+
+<h2>
+🏆 Grade:
+${grade}
+</h2>
+
+<hr>
+
+<h2>
+ভুল প্রশ্ন নম্বর
+</h2>
+
+${wrongLinks}
+
+<hr>
+
+<h2>
+Wrong Answer Review
+</h2>
+
+${reviewHTML}
+
+`;
+
+}
+
+loadQuestion();
+
+</script>
 
 </body>
 </html>
