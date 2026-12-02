@@ -108,8 +108,21 @@ const BOARD_QUESTIONS = [
 renderSubjects();renderTopics();renderCQ();updateSuggestionFields();setBoardType('MCQ');
 </script>
 <script type="module">
- 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA5obvHkqYmVw-w3t9MgvTLKtxdqR3RKBo",
+  authDomain: "hsc28hu.firebaseapp.com",
+  projectId: "hsc28hu",
+  storageBucket: "hsc28hu.firebasestorage.app",
+  messagingSenderId: "1023258059488",
+  appId: "1:1023258059488:web:b1a4244cfb912c13d56685",
+  measurementId: "G-QQKT2J1LKY"
+};
+
+initializeApp(firebaseConfig);
+console.log("Firebase Connected");
+</script>
  
 const firebaseConfig = {
 apiKey: "AIzaSyA5obvHkqYmVw-w3t9MgvTLKtxdqR3RKBo",
