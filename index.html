@@ -6,279 +6,106 @@
 <meta name="theme-color" content="#155eef">
 <title>LEARNHSC28 — Learn Today, Lead Tomorrow</title>
 <style>
-:root{
-  --blue:#155eef;--blue2:#397cf6;--navy:#102a56;--pale:#edf4ff;
-  --ink:#172b4d;--muted:#667085;--line:#e5ebf4;--bg:#f5f8fd;
-  --white:#fff;--green:#12a66a;--gold:#f5ad22;--shadow:0 8px 25px #173b7410;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;color:var(--ink)}
-button,input{font:inherit}button{cursor:pointer}
-.app{max-width:1100px;margin:auto;min-height:100vh;display:none;background:var(--bg)}
-#welcome{position:fixed;inset:0;z-index:1000;overflow-y:auto;background:linear-gradient(155deg,#e8f2ff 0%,#fff 55%,#e7f0ff 100%);display:flex;align-items:center;justify-content:center;padding:28px 18px}
-.welcome-inner{width:100%;max-width:540px;text-align:center}
-.w-logo{width:88px;height:88px;border-radius:26px;margin:0 auto 15px;display:grid;place-items:center;font-size:48px;background:linear-gradient(145deg,#fff,#dceaff);box-shadow:0 12px 30px #155eef20}
-.welcome-inner h1{font-size:clamp(32px,8vw,48px);letter-spacing:-1.5px;color:var(--navy);margin:0;font-weight:900}
-.welcome-inner h1 span{color:var(--blue)}
-.w-tag{color:#536887;font-style:italic;margin:7px 0 24px}
-.welcome-inner h2{font-size:22px;color:var(--navy);margin:0 0 8px}
-.w-desc{font-size:14px;color:var(--muted);line-height:1.7;margin:0 auto;max-width:390px}
-.w-book{font-size:75px;margin:18px 0}
-.w-features{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0 22px}
-.w-feature{background:#ffffffd9;border:1px solid #e4edfc;border-radius:15px;padding:13px 8px;font-size:23px;box-shadow:var(--shadow)}
-.w-feature small{display:block;font-size:12px;color:var(--navy);margin-top:5px}
-.primary{border:0;background:linear-gradient(120deg,var(--blue),#0847c8);color:#fff;padding:12px 18px;border-radius:12px;font-weight:750;box-shadow:0 6px 16px #155eef25}
-.start{width:100%;max-width:340px;border-radius:30px;padding:16px;font-size:18px}
-.w-footer{font-size:12px;color:#71809a;margin-top:20px}
-header{background:linear-gradient(130deg,#155eef,#397cf6);color:white;padding:20px 18px 25px;border-radius:0 0 25px 25px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand{font-size:23px;font-weight:900;letter-spacing:-.5px}.tag{font-size:11px;opacity:.9}
-.avatar{width:40px;height:40px;border-radius:50%;background:#ffffff28;display:grid;place-items:center;font-weight:800;border:1px solid #ffffff45}
-.greeting{font-size:23px;font-weight:800;margin:23px 0 14px}
-.greeting small{display:block;font-size:13px;font-weight:400;opacity:.9;margin-top:5px}
-.searchbox{display:flex;align-items:center;gap:9px;background:white;color:#78869c;border-radius:13px;padding:12px 14px}
-.searchbox input{border:0;outline:0;width:100%;color:var(--ink);background:transparent;font-size:14px}
-main{padding:17px 16px 22px}
-.view{display:none}.view.active{display:block}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:21px 0 12px}
-.section-head h2{font-size:18px;margin:0}.hint{font-size:12px;color:var(--blue)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.card,.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:var(--shadow)}
-.hero-card{background:linear-gradient(135deg,#eaf1ff,#f9fbff);border:0}
-.card-icon{width:42px;height:42px;border-radius:13px;background:var(--pale);display:grid;place-items:center;font-size:21px;margin-bottom:9px}
-.card h3,.panel h3{font-size:15px;margin:0 0 5px}.card p,.panel p{font-size:12px;color:var(--muted);margin:0;line-height:1.6}
-.progress{height:7px;background:#e9eef7;border-radius:9px;margin-top:12px;overflow:hidden}.progress i{display:block;height:100%;background:var(--blue);border-radius:9px}
-.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
-.action{background:white;border:1px solid var(--line);border-radius:14px;padding:12px 5px;text-align:center;font-size:12px;color:var(--ink)}
-.action b{display:block;font-size:21px;margin-bottom:5px}
-.subject-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.subject-card{background:white;border:1px solid var(--line);border-radius:15px;padding:13px;text-align:left;color:var(--ink);display:flex;gap:10px;align-items:center;min-height:75px;box-shadow:var(--shadow)}
-.subject-emoji{width:39px;height:39px;border-radius:12px;background:var(--pale);display:grid;place-items:center;font-size:20px;flex:none}
-.subject-card strong{font-size:13px;display:block}.subject-card small{font-size:11px;color:var(--muted);display:block;margin-top:3px}
-.pill{display:inline-block;background:var(--pale);color:var(--blue);font-size:11px;font-weight:750;border-radius:30px;padding:5px 9px}
-.paper-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px;margin:9px 0}
-.paper-row strong{font-size:14px}.paper-row small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
-.soft{border:0;background:var(--pale);color:var(--blue);border-radius:10px;padding:9px 12px;font-weight:700;font-size:12px}
-.back{border:0;background:transparent;color:var(--blue);font-weight:750;padding:5px 0;margin-bottom:8px}
-.topic{padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.topic:last-child{border-bottom:0}
-.option{display:block;width:100%;text-align:left;padding:12px;margin:9px 0;border:1px solid var(--line);background:white;border-radius:12px;color:var(--ink)}
-.option.selected{border:2px solid var(--blue);background:var(--pale)}
-.option:disabled{cursor:default;opacity:1}
-.feedback{padding:12px;border-radius:10px;margin-top:12px;font-size:13px;display:none;line-height:1.6}
-.feedback.good{display:block;background:#e8f8f0;color:#087443}.feedback.bad{display:block;background:#fff1f0;color:#b42318}
-.bottom{position:sticky;bottom:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));margin-top:12px}
-.nav{border:0;background:none;color:#748096;font-size:10px;display:grid;justify-items:center;gap:3px;padding:3px 8px}
-.nav b{font-size:20px}.nav.active{color:var(--blue);font-weight:800}
-.muted{color:var(--muted);font-size:13px;line-height:1.6}
-footer{text-align:center;color:#98a2b3;font-size:11px;padding:13px}
-.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px}
-@media(min-width:700px){
- header{padding:27px 34px}.greeting{font-size:29px}main{padding:24px 34px}
- .grid{grid-template-columns:repeat(4,1fr)}.subject-grid{grid-template-columns:repeat(3,1fr)}
- .hero-card{grid-column:span 2}.bottom{border-radius:16px;margin:12px 25px}
-}
+:root{--blue:#155eef;--navy:#102a56;--pale:#edf4ff;--ink:#172b4d;--muted:#667085;--line:#e5ebf4;--bg:#f5f8fd;--green:#12a66a;--shadow:0 8px 25px #173b7410}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:1100px;margin:auto;min-height:100vh;background:var(--bg)}
+#welcome{position:fixed;inset:0;z-index:1000;overflow-y:auto;background:linear-gradient(155deg,#e8f2ff,#fff 55%,#e7f0ff);display:flex;align-items:center;justify-content:center;padding:28px 18px}.welcome-inner{width:100%;max-width:540px;text-align:center}.w-logo{width:88px;height:88px;border-radius:26px;margin:0 auto 15px;display:grid;place-items:center;font-size:48px;background:linear-gradient(145deg,#fff,#dceaff);box-shadow:0 12px 30px #155eef20}.welcome-inner h1{font-size:clamp(32px,8vw,48px);color:var(--navy);margin:0;font-weight:900}.welcome-inner h1 span{color:var(--blue)}.w-tag{color:#536887;font-style:italic;margin:7px 0 24px}.w-desc{font-size:14px;color:var(--muted);line-height:1.7}.w-book{font-size:75px;margin:18px 0}.w-features{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:18px 0 22px}.w-feature{background:#ffffffd9;border:1px solid #e4edfc;border-radius:15px;padding:13px 8px;font-size:23px}.w-feature small{display:block;font-size:12px;color:var(--navy);margin-top:5px}.primary{border:0;background:linear-gradient(120deg,var(--blue),#0847c8);color:#fff;padding:12px 18px;border-radius:12px;font-weight:750;box-shadow:0 6px 16px #155eef25}.start{width:100%;max-width:340px;border-radius:30px;padding:16px;font-size:18px}
+header{background:linear-gradient(130deg,#155eef,#397cf6);color:white;padding:20px 18px 25px;border-radius:0 0 25px 25px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:23px;font-weight:900}.tag{font-size:11px;opacity:.9}.avatar{width:40px;height:40px;border-radius:50%;background:#ffffff28;display:grid;place-items:center;font-weight:800;border:1px solid #ffffff45}.greeting{font-size:23px;font-weight:800;margin:23px 0 14px}.greeting small{display:block;font-size:13px;font-weight:400;opacity:.9;margin-top:5px}.searchbox{display:flex;align-items:center;gap:9px;background:white;color:#78869c;border-radius:13px;padding:12px 14px}.searchbox input{border:0;outline:0;width:100%;color:var(--ink);background:transparent;font-size:14px}
+main{padding:17px 16px 22px}.view{display:none}.view.active{display:block}.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:21px 0 12px}.section-head h2{font-size:18px;margin:0}.hint{font-size:12px;color:var(--blue)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card,.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:var(--shadow)}.hero-card{background:linear-gradient(135deg,#eaf1ff,#f9fbff);border:0}.card-icon{width:42px;height:42px;border-radius:13px;background:var(--pale);display:grid;place-items:center;font-size:21px;margin-bottom:9px}.card h3,.panel h3{font-size:15px;margin:0 0 5px}.card p,.panel p{font-size:12px;color:var(--muted);margin:0;line-height:1.6}.progress{height:7px;background:#e9eef7;border-radius:9px;margin-top:12px;overflow:hidden}.progress i{display:block;height:100%;background:var(--blue);border-radius:9px}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.action{background:white;border:1px solid var(--line);border-radius:14px;padding:12px 5px;text-align:center;font-size:12px;color:var(--ink)}.action b{display:block;font-size:21px;margin-bottom:5px}.subject-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.subject-card{background:white;border:1px solid var(--line);border-radius:15px;padding:13px;text-align:left;color:var(--ink);display:flex;gap:10px;align-items:center;min-height:75px;box-shadow:var(--shadow)}.subject-emoji{width:39px;height:39px;border-radius:12px;background:var(--pale);display:grid;place-items:center;font-size:20px;flex:none}.subject-card strong{font-size:13px;display:block}.subject-card small{font-size:11px;color:var(--muted);display:block;margin-top:3px}.pill{display:inline-block;background:var(--pale);color:var(--blue);font-size:11px;font-weight:750;border-radius:30px;padding:5px 9px}.paper-row{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:1px solid var(--line);border-radius:13px;padding:13px;margin:9px 0}.paper-row strong{font-size:14px}.paper-row small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.soft{border:0;background:var(--pale);color:var(--blue);border-radius:10px;padding:9px 12px;font-weight:700;font-size:12px}.back{border:0;background:transparent;color:var(--blue);font-weight:750;padding:5px 0;margin-bottom:8px}.topic{padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.option{display:block;width:100%;text-align:left;padding:12px;margin:9px 0;border:1px solid var(--line);background:white;border-radius:12px;color:var(--ink)}.option.selected{border:2px solid var(--blue);background:var(--pale)}.option:disabled{cursor:default;opacity:1}.feedback{padding:12px;border-radius:10px;margin-top:12px;font-size:13px;display:none;line-height:1.6}.feedback.good{display:block;background:#e8f8f0;color:#087443}.feedback.bad{display:block;background:#fff1f0;color:#b42318}.bottom{position:sticky;bottom:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));margin-top:12px}.nav{border:0;background:none;color:#748096;font-size:10px;display:grid;justify-items:center;gap:3px;padding:3px 8px}.nav b{font-size:20px}.nav.active{color:var(--blue);font-weight:800}.muted{color:var(--muted);font-size:13px;line-height:1.6}footer{text-align:center;color:#98a2b3;font-size:11px;padding:13px}.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px}.field{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;margin:5px 0 10px;background:white;color:var(--ink)}.form-label{font-size:12px;font-weight:700}.filters{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.question-card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:15px;margin:11px 0;box-shadow:var(--shadow)}.answer{display:none;background:#e8f8f0;color:#087443;padding:12px;border-radius:10px;margin-top:10px;font-size:13px;line-height:1.7}.badge{font-size:11px;color:var(--blue);font-weight:700}.tabs{display:flex;gap:8px;margin:12px 0}.tabs button{flex:1}.suggest-note{font-size:12px;color:var(--muted);line-height:1.6}
+@media(min-width:700px){header{padding:27px 34px}.greeting{font-size:29px}main{padding:24px 34px}.grid{grid-template-columns:repeat(4,1fr)}.subject-grid{grid-template-columns:repeat(3,1fr)}.hero-card{grid-column:span 2}.bottom{border-radius:16px;margin:12px 25px}.filters{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
-
-<!-- FIRST ENTRY / WELCOME SCREEN -->
-<section id="welcome">
- <div class="welcome-inner">
-  <div class="w-logo">🎓</div>
-  <h1>LEARNHSC<span>28</span></h1>
-  <p class="w-tag">Learn Today, Lead Tomorrow</p>
-  <h2>শেখার যাত্রা শুরু হোক আজই</h2>
-  <p class="w-desc">HSC 2028 শিক্ষার্থীদের জন্য বিষয়ভিত্তিক পড়াশোনা, অনুশীলন ও পরীক্ষার প্রস্তুতির একটি learning platform.</p>
-  <div class="w-book">📚</div>
-  <div class="w-features">
-   <div class="w-feature">🎯<small>MCQ অনুশীলন</small></div>
-   <div class="w-feature">📖<small>বিষয়ভিত্তিক পড়াশোনা</small></div>
-   <div class="w-feature">📈<small>অগ্রগতি ট্র্যাক</small></div>
-   <div class="w-feature">🏆<small>পরীক্ষার প্রস্তুতি</small></div>
-  </div>
-  <button class="primary start" onclick="startApp()">Get Started →</button>
-  <p class="w-footer">HSC 2028 Learning Platform</p>
- </div>
-</section>
-
+<section id="welcome"><div class="welcome-inner"><div class="w-logo">🎓</div><h1>LEARNHSC<span>28</span></h1><p class="w-tag">Learn Today, Lead Tomorrow</p><h2>শেখার যাত্রা শুরু হোক আজই</h2><p class="w-desc">HSC 2028 শিক্ষার্থীদের জন্য বিষয়ভিত্তিক পড়াশোনা, অনুশীলন ও পরীক্ষার প্রস্তুতির learning platform.</p><div class="w-book">📚</div><div class="w-features"><div class="w-feature">🎯<small>MCQ অনুশীলন</small></div><div class="w-feature">📖<small>বিষয়ভিত্তিক পড়াশোনা</small></div><div class="w-feature">📈<small>অগ্রগতি ট্র্যাক</small></div><div class="w-feature">🏆<small>বোর্ড প্রশ্ন</small></div></div><button class="primary start" onclick="startApp()">Get Started →</button><p class="w-footer">HSC 2028 Learning Platform</p></div></section>
 <div class="app" id="app">
- <header>
-  <div class="top">
-   <div><div class="brand">🎓 LEARNHSC28</div><div class="tag">Learn Today, Lead Tomorrow</div></div>
-   <div class="avatar">L</div>
-  </div>
-  <div class="greeting">হ্যালো, শিক্ষার্থী! 👋<small>আজকের পড়াশোনা শুরু হোক তোমার লক্ষ্যের পথে</small></div>
-  <div class="searchbox">⌕ <input id="searchInput" placeholder="বিষয় খুঁজুন..." oninput="searchSubjects(this.value)"></div>
- </header>
-
- <main>
-  <section id="home" class="view active">
-   <div class="section-head"><h2>তোমার পড়াশোনা</h2><span class="pill">HSC 2028</span></div>
-   <div class="grid">
-    <div class="card hero-card"><div class="card-icon">🎯</div><h3>আজকের লক্ষ্য</h3><p>আজ অন্তত ২০টি MCQ অনুশীলন করো।</p><div class="progress"><i style="width:0%"></i></div><p style="margin-top:7px">০ / ২০ সম্পন্ন</p></div>
-    <div class="card"><div class="card-icon">📝</div><h3>MCQ Quiz</h3><p>নিজেকে যাচাই করো</p><button class="soft" style="margin-top:12px" onclick="show('quiz')">কুইজ শুরু</button></div>
-    <div class="card"><div class="card-icon">📚</div><h3>বিষয় ও পত্র</h3><p>সব বিষয় এক জায়গায়</p><button class="soft" style="margin-top:12px" onclick="show('subjects')">দেখো</button></div>
-    <div class="card"><div class="card-icon">⭐</div><h3>গুরুত্বপূর্ণ টপিক</h3><p>প্রস্তুতি গুছিয়ে নাও</p><button class="soft" style="margin-top:12px" onclick="show('topics')">দেখো</button></div>
-   </div>
-   <div class="section-head"><h2>দ্রুত অনুশীলন</h2><span class="hint" onclick="show('quiz')">কুইজে যাও →</span></div>
-   <div class="actions">
-    <button class="action" onclick="show('quiz')"><b>❓</b>MCQ</button>
-    <button class="action" onclick="show('cq')"><b>✍️</b>CQ Practice</button>
-    <button class="action" onclick="show('topics')"><b>📌</b>Important</button>
-   </div>
-   <div class="section-head"><h2>তোমার বিষয়সমূহ</h2><span class="hint" onclick="show('subjects')">সব বিষয় →</span></div>
-   <div id="homeSubjects" class="subject-grid"></div>
-  </section>
-
-  <section id="subjects" class="view">
-   <div class="section-head"><h2>HSC বিষয়সমূহ</h2><span class="pill">Humanities</span></div>
-   <p class="muted">একটি বিষয় নির্বাচন করে ১ম ও ২য় পত্র দেখো। তালিকাটি প্রাথমিকভাবে সাজানো; তোমার কলেজের চূড়ান্ত বিষয় সমন্বয়ের সঙ্গে মিলিয়ে নিও।</p>
-   <div id="allSubjects" class="subject-grid"></div>
-  </section>
-
-  <section id="subjectDetail" class="view">
-   <button class="back" onclick="show('subjects')">← সব বিষয়ে ফিরে যাও</button>
-   <div class="section-head"><h2 id="detailTitle">বিষয়</h2><span class="pill">বিষয়ভিত্তিক</span></div>
-   <p class="muted" id="detailDesc">পত্র নির্বাচন করো।</p>
-   <div id="paperList"></div>
-  </section>
-
-  <section id="paperDetail" class="view">
-   <button class="back" onclick="show('subjectDetail')">← পত্রে ফিরে যাও</button>
-   <div class="section-head"><h2 id="paperTitle">পত্র</h2><span class="pill">অধ্যয়ন</span></div>
-   <div class="panel">
-    <h3>এই পত্রের অধ্যায়</h3>
-    <div id="chapterList"></div>
-   </div>
-   <p class="muted">এটি প্রাথমিক কাঠামো। পরবর্তী সংস্করণে NCTB সিলেবাস অনুযায়ী নির্দিষ্ট অধ্যায়, নোট, MCQ ও CQ যোগ করা হবে।</p>
-  </section>
-
-  <section id="quiz" class="view">
-   <div class="section-head"><h2>MCQ Quiz</h2><span class="pill">ডেমো কুইজ</span></div>
-   <div class="panel"><div id="quizContent"></div></div>
-   <p class="muted">এখানে এখন নমুনা প্রশ্ন রয়েছে। বিষয় ও অধ্যায়ভিত্তিক প্রশ্নব্যাংক পরে যুক্ত হবে।</p>
-  </section>
-
-  <section id="cq" class="view">
-   <div class="section-head"><h2>CQ Practice</h2><span class="pill">অনুশীলন</span></div>
-   <div class="panel">
-    <h3>সৃজনশীল প্রশ্ন — পৌরনীতি</h3>
-    <p>একজন নাগরিক রাষ্ট্রের আইন মেনে চলে এবং রাষ্ট্রের উন্নয়নে অংশগ্রহণ করে।</p>
-    <div class="topic"><b>ক.</b> নাগরিক কাকে বলে?</div>
-    <div class="topic"><b>খ.</b> সুশাসন বলতে কী বোঝায়?</div>
-    <div class="topic"><b>গ.</b> উদ্দীপকে নাগরিকের কোন দায়িত্বের পরিচয় পাওয়া যায়? ব্যাখ্যা করো।</div>
-    <div class="topic"><b>ঘ.</b> রাষ্ট্রের উন্নয়নে নাগরিকের দায়িত্বের গুরুত্ব বিশ্লেষণ করো।</div>
-    <textarea id="cqAnswer" rows="6" placeholder="এখানে নিজের উত্তর অনুশীলন করো..." style="width:100%;margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit"></textarea>
-    <button class="soft" style="margin-top:9px" onclick="saveCQ()">উত্তর এই ডিভাইসে সংরক্ষণ</button>
-    <p id="cqSaved" class="muted"></p>
-   </div>
-  </section>
-
-  <section id="topics" class="view">
-   <div class="section-head"><h2>গুরুত্বপূর্ণ টপিক</h2><span class="pill">শুরু করার তালিকা</span></div>
-   <div class="panel"><h3>📖 বাংলা</h3><p>গদ্য-পদ্যের লেখক পরিচিতি, মূলভাব, শব্দার্থ ও পাঠ-পর্যালোচনা।</p></div>
-   <div class="panel"><h3>🏛️ পৌরনীতি ও সুশাসন</h3><p>রাষ্ট্র, সরকার, নাগরিকতা, সংবিধান ও সুশাসনের মৌলিক ধারণা।</p></div>
-   <div class="panel"><h3>🧠 যুক্তিবিদ্যা</h3><p>যুক্তি, পদ, বচন, অনুমান ও যুক্তির প্রাথমিক নিয়ম।</p></div>
-   <div class="panel"><h3>🕌 ইসলাম শিক্ষা</h3><p>ইসলামের মৌলিক শিক্ষা, নৈতিকতা, ইবাদত ও মানবিক মূল্যবোধ।</p></div>
-   <p class="muted">এগুলো প্রাথমিক অধ্যয়ন-পরামর্শ, বোর্ড পরীক্ষার নিশ্চিত কমন নয়।</p>
-  </section>
-
-  <section id="profile" class="view">
-   <div class="section-head"><h2>আমার অগ্রগতি</h2></div>
-   <div class="panel"><div class="card-icon">🏆</div><h3>তোমার শেখার যাত্রা</h3><p>কুইজ ও অনুশীলনের অগ্রগতি এখানে দেখা যাবে।</p><div class="progress"><i id="profileProgress" style="width:0%"></i></div><p id="profileScore" style="margin-top:8px">এখনো কোনো কুইজ সম্পন্ন হয়নি।</p></div>
-   <div class="panel"><h3>LEARNHSC28</h3><p>LEARN • PRACTICE • ACHIEVE</p><p>এটি তোমার ব্রাউজারে চলা প্রাথমিক অফলাইন প্রোটোটাইপ।</p></div>
-  </section>
- </main>
-
- <nav class="bottom">
-  <button class="nav active" data-page="home" onclick="show('home')"><b>⌂</b>হোম</button>
-  <button class="nav" data-page="subjects" onclick="show('subjects')"><b>▤</b>বিষয়</button>
-  <button class="nav" data-page="quiz" onclick="show('quiz')"><b>✎</b>কুইজ</button>
-  <button class="nav" data-page="topics" onclick="show('topics')"><b>☆</b>টপিক</button>
-  <button class="nav" data-page="profile" onclick="show('profile')"><b>♙</b>আমি</button>
- </nav>
- <footer>© LEARNHSC28 • HSC 2028 Learning Platform</footer>
+<header><div class="top"><div><div class="brand">🎓 LEARNHSC28</div><div class="tag">Learn Today, Lead Tomorrow</div></div><div class="avatar">L</div></div><div class="greeting">হ্যালো, শিক্ষার্থী! 👋<small>আজকের পড়াশোনা শুরু হোক তোমার লক্ষ্যের পথে</small></div><div class="searchbox">⌕ <input id="searchInput" placeholder="বিষয় খুঁজুন..." oninput="searchSubjects(this.value)"></div></header>
+<main>
+<section id="home" class="view active"><div class="section-head"><h2>তোমার পড়াশোনা</h2><span class="pill">HSC 2028</span></div><div class="grid"><div class="card hero-card"><div class="card-icon">🎯</div><h3>আজকের লক্ষ্য</h3><p>আজ অন্তত ২০টি MCQ অনুশীলন করো।</p><div class="progress"><i id="dailyProgress" style="width:0%"></i></div><p id="dailyCount" style="margin-top:7px">০ / ২০ সম্পন্ন</p></div><div class="card"><div class="card-icon">📝</div><h3>MCQ Quiz</h3><p>নিজেকে যাচাই করো</p><button class="soft" style="margin-top:12px" onclick="show('quiz')">কুইজ শুরু</button></div><div class="card"><div class="card-icon">📚</div><h3>বিষয় ও পত্র</h3><p>সব বিষয় এক জায়গায়</p><button class="soft" style="margin-top:12px" onclick="show('subjects')">দেখো</button></div><div class="card"><div class="card-icon">⭐</div><h3>গুরুত্বপূর্ণ টপিক</h3><p>প্রস্তুতি গুছিয়ে নাও</p><button class="soft" style="margin-top:12px" onclick="show('topics')">দেখো</button></div><div class="card"><div class="card-icon">🏛️</div><h3>বোর্ড প্রশ্ন</h3><p>বিগত বছরের প্রশ্ন অনুশীলন</p><button class="soft" style="margin-top:12px" onclick="show('board')">খুলুন</button></div></div><div class="section-head"><h2>দ্রুত অনুশীলন</h2></div><div class="actions"><button class="action" onclick="show('quiz')"><b>❓</b>MCQ</button><button class="action" onclick="show('cq')"><b>✍️</b>CQ Practice</button><button class="action" onclick="show('board')"><b>🏛️</b>Board</button></div><div class="section-head"><h2>তোমার বিষয়সমূহ</h2><span class="hint" onclick="show('subjects')">সব বিষয় →</span></div><div id="homeSubjects" class="subject-grid"></div></section>
+<section id="subjects" class="view"><div class="section-head"><h2>HSC বিষয়সমূহ</h2><span class="pill">Humanities</span></div><p class="muted">তোমার কলেজের চূড়ান্ত বিষয় সমন্বয়ের সঙ্গে তালিকা মিলিয়ে নিও।</p><div id="allSubjects" class="subject-grid"></div></section>
+<section id="subjectDetail" class="view"><button class="back" onclick="show('subjects')">← সব বিষয়ে ফিরে যাও</button><div class="section-head"><h2 id="detailTitle">বিষয়</h2></div><p class="muted" id="detailDesc"></p><div id="paperList"></div></section>
+<section id="paperDetail" class="view"><button class="back" onclick="show('subjectDetail')">← পত্রে ফিরে যাও</button><div class="section-head"><h2 id="paperTitle">পত্র</h2></div><div class="panel"><h3>এই পত্রের অধ্যায়</h3><div id="chapterList"></div></div></section>
+<section id="topics" class="view"><div class="section-head"><h2>গুরুত্বপূর্ণ টপিক</h2><span class="pill">Study Guide</span></div><p class="muted">এগুলো প্রস্তুতির বিষয়; নিশ্চিত কমন প্রশ্ন নয়।</p><div id="topicList"></div></section>
+<section id="quiz" class="view"><div class="section-head"><h2>MCQ Quiz</h2><span class="pill">অনুশীলন</span></div><div class="panel" id="quizContent"></div></section>
+<section id="cq" class="view"><div class="section-head"><h2>CQ Practice</h2><span class="pill">অনুশীলন</span></div><div id="cqList"></div></section>
+<section id="board" class="view"><div class="section-head"><h2>Board Question Bank</h2><span class="pill">MCQ + CQ</span></div><p class="muted">বোর্ড, বছর, বিষয় ও প্রশ্নের ধরন দিয়ে প্রশ্ন খুঁজে নাও।</p><div class="panel"><div class="filters"><select class="field" id="filterBoard" onchange="renderBoard()"><option value="all">সকল বোর্ড</option><option>ঢাকা</option><option>কুমিল্লা</option><option>চট্টগ্রাম</option><option>রাজশাহী</option><option>যশোর</option><option>বরিশাল</option><option>সিলেট</option><option>দিনাজপুর</option><option>ময়মনসিংহ</option></select><select class="field" id="filterYear" onchange="renderBoard()"><option value="all">সকল বছর</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option></select><select class="field" id="filterSubject" onchange="renderBoard()"><option value="all">সকল বিষয়</option></select><select class="field" id="filterChapter" onchange="renderBoard()"><option value="all">সকল অধ্যায়</option></select></div><input class="field" id="boardSearch" placeholder="প্রশ্ন খুঁজুন..." oninput="renderBoard()"><div class="tabs"><button class="primary" id="tabMCQ" onclick="setBoardType('MCQ')">MCQ</button><button class="soft" id="tabCQ" onclick="setBoardType('CQ')">CQ</button></div></div><div id="boardResults"></div><div class="panel"><h3>➕ Suggest a Question</h3><p class="suggest-note">প্রশ্ন জমা দাও। এই প্রাথমিক সংস্করণে এটি তোমার ডিভাইসে Pending হিসেবে থাকবে; সবার কাছে পাঠাতে পরবর্তী সময়ে Firebase/Admin ব্যবস্থা যুক্ত হবে।</p><form id="suggestForm"><label class="form-label">প্রশ্নের ধরন</label><select class="field" id="sType"><option>MCQ</option><option>CQ</option></select><label class="form-label">বিষয়</label><select class="field" id="sSubject" required></select><label class="form-label">বোর্ড</label><select class="field" id="sBoard" required><option value="">বোর্ড নির্বাচন</option><option>ঢাকা</option><option>কুমিল্লা</option><option>চট্টগ্রাম</option><option>রাজশাহী</option><option>যশোর</option><option>বরিশাল</option><option>সিলেট</option><option>দিনাজপুর</option><option>ময়মনসিংহ</option></select><label class="form-label">বছর</label><input class="field" id="sYear" type="number" min="2000" max="2026" placeholder="যেমন 2025" required><label class="form-label">অধ্যায়</label><input class="field" id="sChapter" placeholder="অধ্যায়ের নাম"><label class="form-label">প্রশ্ন</label><textarea class="field" id="sQuestion" rows="4" required placeholder="প্রশ্ন লিখুন"></textarea><div id="mcqExtra"><label class="form-label">চারটি অপশন (MCQ হলে)</label><input class="field" id="sOptA" placeholder="ক অপশন"><input class="field" id="sOptB" placeholder="খ অপশন"><input class="field" id="sOptC" placeholder="গ অপশন"><input class="field" id="sOptD" placeholder="ঘ অপশন"><label class="form-label">সঠিক উত্তর</label><select class="field" id="sCorrect"><option value="0">ক</option><option value="1">খ</option><option value="2">গ</option><option value="3">ঘ</option></select></div><label class="form-label">উত্তর / ব্যাখ্যা</label><textarea class="field" id="sAnswer" rows="3" required placeholder="উত্তর লিখুন"></textarea><button class="primary" type="submit">প্রশ্ন জমা দিন</button><p id="suggestMessage" class="muted"></p></form></div></section>
+<section id="profile" class="view"><div class="section-head"><h2>আমার অগ্রগতি</h2></div><div class="panel"><div class="card-icon">🏆</div><h3>তোমার শেখার যাত্রা</h3><p id="profileScore">এখনো কোনো কুইজ সম্পন্ন হয়নি।</p><div class="progress"><i id="profileProgress" style="width:0%"></i></div><p id="profileDetails" class="muted"></p></div><div class="panel"><h3>প্রশ্ন জমা</h3><p id="pendingCount">Pending suggestion: 0</p></div></section>
+</main>
+<nav class="bottom"><button class="nav active" data-page="home" onclick="show('home')"><b>⌂</b>হোম</button><button class="nav" data-page="subjects" onclick="show('subjects')"><b>▤</b>বিষয়</button><button class="nav" data-page="quiz" onclick="show('quiz')"><b>✎</b>কুইজ</button><button class="nav" data-page="board" onclick="show('board')"><b>🏛</b>বোর্ড</button><button class="nav" data-page="profile" onclick="show('profile')"><b>♙</b>আমি</button></nav><footer>© LEARNHSC28 • LEARN • PRACTICE • ACHIEVE</footer>
 </div>
-
 <script>
-const subjects = [
- {id:"bangla",name:"বাংলা",icon:"📖",papers:["বাংলা ১ম পত্র","বাংলা ২য় পত্র"],chapters:["গদ্য ও পদ্য","সহপাঠ","ব্যাকরণ","নির্মিতি"]},
- {id:"english",name:"ইংরেজি",icon:"🇬🇧",papers:["ইংরেজি ১ম পত্র","ইংরেজি ২য় পত্র"],chapters:["Reading & Comprehension","Writing","Grammar","Composition"]},
- {id:"civics",name:"পৌরনীতি ও সুশাসন",icon:"🏛️",papers:["পৌরনীতি ১ম পত্র","পৌরনীতি ২য় পত্র"],chapters:["পৌরনীতি ও সুশাসন পরিচিতি","সুশাসন","রাষ্ট্র ও সরকার","নাগরিকতা ও সংবিধান"]},
- {id:"logic",name:"যুক্তিবিদ্যা",icon:"🧠",papers:["যুক্তিবিদ্যা ১ম পত্র","যুক্তিবিদ্যা ২য় পত্র"],chapters:["যুক্তিবিদ্যার পরিচিতি","যুক্তির প্রকৃতি","বচন","অনুমান"]},
- {id:"islam",name:"ইসলাম শিক্ষা",icon:"🕌",papers:["ইসলাম শিক্ষা ১ম পত্র","ইসলাম শিক্ষা ২য় পত্র"],chapters:["আল-কুরআন ও হাদিস","ইমান ও আকাইদ","ইবাদত","নৈতিক ও ব্যবহারিক জীবন"]},
- {id:"sociology",name:"সমাজবিজ্ঞান",icon:"👥",papers:["সমাজবিজ্ঞান ১ম পত্র","সমাজবিজ্ঞান ২য় পত্র"],chapters:["সমাজবিজ্ঞানের মৌলিক ধারণা","সমাজ ও সংস্কৃতি","সামাজিক প্রতিষ্ঠান","সামাজিক পরিবর্তন"]},
- {id:"economics",name:"অর্থনীতি",icon:"💰",papers:["অর্থনীতি ১ম পত্র","অর্থনীতি ২য় পত্র"],chapters:["অর্থনীতির মৌলিক সমস্যা","চাহিদা ও যোগান","উৎপাদন ও ব্যয়","জাতীয় আয়"]},
- {id:"geography",name:"ভূগোল",icon:"🌍",papers:["ভূগোল ১ম পত্র","ভূগোল ২য় পত্র"],chapters:["প্রাকৃতিক ভূগোল","জলবায়ু","জনসংখ্যা","বাংলাদেশের ভূগোল"]},
- {id:"history",name:"ইসলামের ইতিহাস ও সংস্কৃতি",icon:"📜",papers:["ইসলামের ইতিহাস ১ম পত্র","ইসলামের ইতিহাস ২য় পত্র"],chapters:["আরবের প্রাচীন ইতিহাস","ইসলামের আবির্ভাব","খিলাফত","মুসলিম সভ্যতা ও সংস্কৃতি"]}
+function startApp(){document.getElementById('welcome').style.display='none';document.getElementById('app').style.display='block';}
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));const el=document.getElementById(id);if(el)el.classList.add('active');document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===id));if(id==='quiz')renderQuiz();if(id==='board')renderBoard();window.scrollTo({top:0,behavior:'smooth'});}
+function subjectCard(s){return `<button class="subject-card" onclick="openSubject('${s.id}')"><span class="subject-emoji">${s.icon}</span><span><strong>${s.name}</strong><small>১ম ও ২য় পত্র</small></span></button>`}
+function renderSubjects(){document.getElementById('homeSubjects').innerHTML=SUBJECTS.slice(0,4).map(subjectCard).join('');document.getElementById('allSubjects').innerHTML=SUBJECTS.map(subjectCard).join('');}
+function searchSubjects(v){const q=v.trim().toLowerCase();const f=SUBJECTS.filter(s=>s.name.toLowerCase().includes(q));document.getElementById('allSubjects').innerHTML=f.length?f.map(subjectCard).join(''):'<div class="empty">কোনো বিষয় পাওয়া যায়নি।</div>';show('subjects');document.getElementById('searchInput').value=v;}
+function openSubject(id){const s=SUBJECTS.find(x=>x.id===id);if(!s)return;document.getElementById('detailTitle').textContent=s.icon+' '+s.name;document.getElementById('detailDesc').textContent=s.name+' বিষয়ের পত্র নির্বাচন করো।';document.getElementById('paperList').innerHTML=s.papers.map((p,i)=>`<div class="paper-row"><div><strong>${p}</strong><small>অধ্যায় ও অনুশীলন</small></div><button class="soft" onclick="openPaper('${s.id}',${i})">খুলো →</button></div>`).join('');show('subjectDetail');}
+function openPaper(id,index){const s=SUBJECTS.find(x=>x.id===id);if(!s)return;document.getElementById('paperTitle').textContent=s.papers[index];document.getElementById('chapterList').innerHTML=s.chapters.map((c,i)=>`<div class="topic"><b>অধ্যায় ${i+1}:</b> ${c}</div>`).join('');show('paperDetail');}
+let quizIndex=0,quizAnswers=[],quizDone=0,lastScore=0;
+function renderQuiz(){const el=document.getElementById('quizContent');if(quizIndex>=QUIZ_QUESTIONS.length){finishQuiz();return;}const q=QUIZ_QUESTIONS[quizIndex],selected=quizAnswers[quizIndex];el.innerHTML=`<p class="muted">প্রশ্ন ${quizIndex+1} / ${QUIZ_QUESTIONS.length}</p><div class="progress"><i style="width:${(quizIndex+1)/QUIZ_QUESTIONS.length*100}%"></i></div><h3>${q.q}</h3>${q.options.map((o,i)=>`<button class="option ${selected===i?'selected':''}" onclick="answerQuiz(${i})" ${selected!==undefined?'disabled':''}>${['ক','খ','গ','ঘ'][i]}) ${o}</button>`).join('')}<div class="feedback ${selected!==undefined?(selected===q.correct?'good':'bad'):''}" style="${selected!==undefined?'display:block':''}">${selected!==undefined?(selected===q.correct?'সঠিক উত্তর! ':'ভুল উত্তর। ')+q.why:''}</div><div style="display:flex;gap:9px;margin-top:14px"><button class="soft" onclick="prevQuiz()" ${quizIndex===0?'disabled':''}>পেছনে</button><button class="primary" onclick="nextQuiz()" ${selected===undefined?'disabled':''}>${quizIndex===QUIZ_QUESTIONS.length-1?'ফলাফল':'পরবর্তী'}</button></div>`;}
+function answerQuiz(i){if(quizAnswers[quizIndex]!==undefined)return;quizAnswers[quizIndex]=i;renderQuiz();}
+function prevQuiz(){if(quizIndex>0){quizIndex--;renderQuiz();}}
+function nextQuiz(){if(quizAnswers[quizIndex]===undefined)return;quizIndex++;renderQuiz();}
+function finishQuiz(){lastScore=quizAnswers.filter((a,i)=>a===QUIZ_QUESTIONS[i].correct).length;quizDone+=quizAnswers.length;document.getElementById('quizContent').innerHTML=`<div style="text-align:center"><div style="font-size:48px">🏆</div><h2>কুইজ সম্পন্ন!</h2><h1>${lastScore} / ${QUIZ_QUESTIONS.length}</h1><p class="muted">সঠিক উত্তর ${lastScore}টি • ভুল উত্তর ${QUIZ_QUESTIONS.length-lastScore}টি</p><button class="primary" onclick="resetQuiz()">আবার পরীক্ষা দাও</button></div>`;document.getElementById('profileScore').textContent=`সর্বশেষ স্কোর: ${lastScore}/${QUIZ_QUESTIONS.length}`;document.getElementById('profileProgress').style.width=(lastScore/QUIZ_QUESTIONS.length*100)+'%';document.getElementById('profileDetails').textContent=`মোট অনুশীলিত প্রশ্ন: ${quizDone}`;document.getElementById('dailyCount').textContent=`${quizDone} / ২০ সম্পন্ন`;document.getElementById('dailyProgress').style.width=Math.min(100,quizDone/20*100)+'%';}
+function resetQuiz(){quizIndex=0;quizAnswers=[];renderQuiz();}
+function saveCQ(){try{localStorage.setItem('learnhsc28_cq_draft',document.getElementById('cqAnswer').value);document.getElementById('cqSaved').textContent='উত্তর এই ডিভাইসে সংরক্ষিত হয়েছে।';}catch(e){document.getElementById('cqSaved').textContent='সংরক্ষণ করা যায়নি।';}}
+function renderTopics(){const el=document.getElementById('topicList');el.innerHTML=TOPICS.map(t=>`<div class="panel"><span class="badge">${t.subject} • ${t.chapter}</span><h3 style="margin-top:7px">${t.title}</h3><p>${t.note||''}</p></div>`).join('')||'<div class="empty">এখনো কোনো টপিক যোগ করা হয়নি।</div>';}
+function renderCQ(){document.getElementById('cqList').innerHTML=CQ_QUESTIONS.map((q,i)=>`<div class="panel" style="margin:10px 0"><span class="badge">${q.subject} • ${q.chapter}</span><h3 style="margin-top:7px">${i+1}. ${q.stem}</h3>${q.parts.map(p=>`<div class="topic">${p}</div>`).join('')}<textarea class="field" rows="4" id="cqdraft${i}" placeholder="নিজের উত্তর অনুশীলন করো..."></textarea><button class="soft" onclick="saveCQDraft(${i})">উত্তর সংরক্ষণ</button><p class="muted" id="cqmsg${i}"></p><button class="soft" onclick="document.getElementById('cqans${i}').style.display='block'">নমুনা উত্তর দেখুন</button><div class="answer" id="cqans${i}">${q.answer}</div></div>`).join('')||'<div class="empty">CQ যোগ করা হলে এখানে দেখা যাবে।</div>';}
+function saveCQDraft(i){localStorage.setItem('learnhsc28_cq_'+i,document.getElementById('cqdraft'+i).value);document.getElementById('cqmsg'+i).textContent='এই ডিভাইসে সংরক্ষিত হয়েছে।';}
+let boardType='MCQ';
+function setBoardType(t){boardType=t;document.getElementById('tabMCQ').className=t==='MCQ'?'primary':'soft';document.getElementById('tabCQ').className=t==='CQ'?'primary':'soft';renderBoard();}
+function renderBoard(){const board=document.getElementById('filterBoard').value,year=document.getElementById('filterYear').value,subject=document.getElementById('filterSubject').value,chapter=document.getElementById('filterChapter').value,search=document.getElementById('boardSearch').value.toLowerCase();const list=BOARD_QUESTIONS.filter(q=>q.type===boardType&&(board==='all'||q.board===board)&&(year==='all'||String(q.year)===year)&&(subject==='all'||q.subject===subject)&&(chapter==='all'||q.chapter===chapter)&&q.question.toLowerCase().includes(search));document.getElementById('boardResults').innerHTML=list.map((q,i)=>`<div class="question-card"><span class="badge">${q.subject} • ${q.chapter} • ${q.board} বোর্ড • ${q.year}</span><h3>${i+1}. ${q.question}</h3>${q.type==='MCQ'?q.options.map((o,j)=>`<button class="option" onclick="checkBoard(${q.id},${j},this)">${['ক','খ','গ','ঘ'][j]}) ${o}</button>`).join(''):''}<button class="soft" onclick="toggleBoardAnswer(${q.id})">উত্তর দেখুন</button><div class="answer" id="boardAns${q.id}">${q.type==='MCQ'?'সঠিক উত্তর: '+q.options[q.correct]+'<br>':''}${q.answer}</div><p class="muted" id="boardFeedback${q.id}"></p></div>`).join('')||'<div class="panel empty">এই ফিল্টারে প্রশ্ন পাওয়া যায়নি। পরে DATABASE অংশে প্রশ্ন যোগ করতে পারবে।</div>';document.getElementById('pendingCount').textContent='Pending suggestion: '+getSuggestions().length;}
+function toggleBoardAnswer(id){const e=document.getElementById('boardAns'+id);if(e)e.style.display=e.style.display==='block'?'none':'block';}
+function checkBoard(id,index,button){const q=BOARD_QUESTIONS.find(x=>x.id===id);const card=button.closest('.question-card');card.querySelectorAll('.option').forEach(b=>b.disabled=true);document.getElementById('boardFeedback'+id).textContent=index===q.correct?'সঠিক উত্তর!':'ভুল উত্তর। সঠিক উত্তর: '+q.options[q.correct];toggleBoardAnswer(id);}
+function getSuggestions(){try{return JSON.parse(localStorage.getItem('learnhsc28_suggestions')||'[]')}catch(e){return []}}
+function updateSuggestionFields(){const opts=SUBJECTS.map(s=>`<option>${s.name}</option>`).join('');document.getElementById('filterSubject').innerHTML='<option value="all">সকল বিষয়</option>'+opts;document.getElementById('sSubject').innerHTML='<option value="">বিষয় নির্বাচন</option>'+opts;}
+document.getElementById('sType').addEventListener('change',()=>{document.getElementById('mcqExtra').style.display=document.getElementById('sType').value==='MCQ'?'block':'none';});
+document.getElementById('suggestForm').addEventListener('submit',e=>{e.preventDefault();const type=document.getElementById('sType').value;const item={id:Date.now(),type,subject:document.getElementById('sSubject').value,board:document.getElementById('sBoard').value,year:document.getElementById('sYear').value,chapter:document.getElementById('sChapter').value||'অধ্যায় উল্লেখ নেই',question:document.getElementById('sQuestion').value,answer:document.getElementById('sAnswer').value,status:'Pending'};if(type==='MCQ'){item.options=['sOptA','sOptB','sOptC','sOptD'].map(id=>document.getElementById(id).value.trim());if(item.options.some(x=>!x)){document.getElementById('suggestMessage').textContent='MCQ-এর চারটি অপশন পূরণ করো।';return;}item.correct=Number(document.getElementById('sCorrect').value);}const all=getSuggestions();all.push(item);try{localStorage.setItem('learnhsc28_suggestions',JSON.stringify(all));document.getElementById('suggestMessage').textContent='প্রশ্নটি এই ডিভাইসে Pending হিসেবে সংরক্ষিত হয়েছে। ধন্যবাদ!';e.target.reset();document.getElementById('mcqExtra').style.display='block';renderBoard();}catch(err){document.getElementById('suggestMessage').textContent='সংরক্ষণ করা যায়নি।';}});
+function searchSubjects(v){const q=v.trim().toLowerCase(),f=SUBJECTS.filter(s=>s.name.toLowerCase().includes(q));document.getElementById('allSubjects').innerHTML=f.map(subjectCard).join('')||'<div class="empty">কোনো বিষয় পাওয়া যায়নি।</div>';show('subjects');document.getElementById('searchInput').value=v;}
+/* =========================================================
+   DATABASE ZONE — ভবিষ্যতে নতুন কনটেন্ট শুধু এই অংশের নিচে যোগ করবে।
+   নতুন Topic: TOPICS-এ {subject, chapter, title, note}
+   নতুন MCQ: QUIZ_QUESTIONS-এ {q, options:[ক,খ,গ,ঘ], correct:0-3, why}
+   নতুন CQ: CQ_QUESTIONS-এ {subject, chapter, stem, parts:[...], answer}
+   নতুন Board MCQ/CQ: BOARD_QUESTIONS-এ type, id, subject, chapter,
+   board, year, question, answer; MCQ-তে options ও correct আবশ্যক।
+   Suggest করা প্রশ্ন আপাতত localStorage-এ থাকে; Firebase ছাড়া অনলাইনে শেয়ার হয় না।
+========================================================= */
+const SUBJECTS = [
+{id:'bangla',name:'বাংলা',icon:'📖',papers:['বাংলা ১ম পত্র','বাংলা ২য় পত্র'],chapters:['গদ্য ও পদ্য','সহপাঠ','ব্যাকরণ','নির্মিতি']},
+{id:'english',name:'ইংরেজি',icon:'🇬🇧',papers:['ইংরেজি ১ম পত্র','ইংরেজি ২য় পত্র'],chapters:['Reading & Comprehension','Writing','Grammar','Composition']},
+{id:'ict',name:'তথ্য ও যোগাযোগ প্রযুক্তি',icon:'💻',papers:['ICT'],chapters:['তথ্য ও যোগাযোগ প্রযুক্তি','কমিউনিকেশন সিস্টেম','সংখ্যা পদ্ধতি','ওয়েব ডিজাইন','প্রোগ্রামিং']},
+{id:'civics',name:'পৌরনীতি ও সুশাসন',icon:'🏛️',papers:['পৌরনীতি ১ম পত্র','পৌরনীতি ২য় পত্র'],chapters:['পৌরনীতি ও সুশাসন পরিচিতি','সুশাসন','রাষ্ট্র ও সরকার','নাগরিকতা ও সংবিধান']},
+{id:'logic',name:'যুক্তিবিদ্যা',icon:'🧠',papers:['যুক্তিবিদ্যা ১ম পত্র','যুক্তিবিদ্যা ২য় পত্র'],chapters:['যুক্তিবিদ্যার পরিচিতি','যুক্তির প্রকৃতি','বচন','অনুমান']},
+{id:'islam',name:'ইসলাম শিক্ষা',icon:'🕌',papers:['ইসলাম শিক্ষা ১ম পত্র','ইসলাম শিক্ষা ২য় পত্র'],chapters:['আল-কুরআন ও হাদিস','ইমান ও আকাইদ','ইবাদত','নৈতিক ও ব্যবহারিক জীবন']},
+{id:'sociology',name:'সমাজবিজ্ঞান',icon:'👥',papers:['সমাজবিজ্ঞান ১ম পত্র','সমাজবিজ্ঞান ২য় পত্র'],chapters:['সমাজবিজ্ঞানের মৌলিক ধারণা','সমাজ ও সংস্কৃতি','সামাজিক প্রতিষ্ঠান','সামাজিক পরিবর্তন']},
+{id:'economics',name:'অর্থনীতি',icon:'💰',papers:['অর্থনীতি ১ম পত্র','অর্থনীতি ২য় পত্র'],chapters:['অর্থনীতির মৌলিক সমস্যা','চাহিদা ও যোগান','উৎপাদন ও ব্যয়','জাতীয় আয়']},
+{id:'geography',name:'ভূগোল',icon:'🌍',papers:['ভূগোল ১ম পত্র','ভূগোল ২য় পত্র'],chapters:['প্রাকৃতিক ভূগোল','জলবায়ু','জনসংখ্যা','বাংলাদেশের ভূগোল']},
+{id:'history',name:'ইসলামের ইতিহাস ও সংস্কৃতি',icon:'📜',papers:['ইসলামের ইতিহাস ১ম পত্র','ইসলামের ইতিহাস ২য় পত্র'],chapters:['আরবের প্রাচীন ইতিহাস','ইসলামের আবির্ভাব','খিলাফত','মুসলিম সভ্যতা ও সংস্কৃতি']}
 ];
-
-function startApp(){
- document.getElementById("welcome").style.display="none";
- document.getElementById("app").style.display="block";
-}
-function show(id){
- document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
- const target=document.getElementById(id);
- if(target) target.classList.add("active");
- document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active",n.dataset.page===id));
- if(id==="quiz") renderQuiz();
- window.scrollTo({top:0,behavior:"smooth"});
-}
-function subjectCard(s){
- return `<button class="subject-card" onclick="openSubject('${s.id}')">
-  <span class="subject-emoji">${s.icon}</span><span><strong>${s.name}</strong><small>১ম ও ২য় পত্র</small></span>
- </button>`;
-}
-function renderSubjects(){
- document.getElementById("homeSubjects").innerHTML=subjects.slice(0,4).map(subjectCard).join("");
- document.getElementById("allSubjects").innerHTML=subjects.map(subjectCard).join("");
-}
-function searchSubjects(value){
- const q=value.trim().toLowerCase();
- const filtered=subjects.filter(s=>s.name.toLowerCase().includes(q));
- document.getElementById("allSubjects").innerHTML=filtered.length?filtered.map(subjectCard).join():'<div class="empty">কোনো বিষয় পাওয়া যায়নি।</div>';
- show("subjects");
- document.getElementById("searchInput").value=value;
-}
-function openSubject(id){
- const s=subjects.find(x=>x.id===id);if(!s)return;
- document.getElementById("detailTitle").textContent=s.icon+" "+s.name;
- document.getElementById("detailDesc").textContent=s.name+" বিষয়ের পত্র নির্বাচন করো।";
- document.getElementById("paperList").innerHTML=s.papers.map((p,i)=>`
-  <div class="paper-row"><div><strong>${p}</strong><small>অধ্যায় ও অনুশীলন</small></div>
-  <button class="soft" onclick="openPaper('${s.id}',${i})">খুলো →</button></div>`).join("");
- show("subjectDetail");
-}
-function openPaper(id,index){
- const s=subjects.find(x=>x.id===id);if(!s)return;
- document.getElementById("paperTitle").textContent=s.papers[index];
- document.getElementById("chapterList").innerHTML=s.chapters.map((c,i)=>`<div class="topic"><b>অধ্যায় ${i+1}:</b> ${c}</div>`).join("");
- show("paperDetail");
-}
-const questions=[
- {q:"বাংলা ভাষার আদি নিদর্শন কোনটি?",options:["শ্রীকৃষ্ণকীর্তন","চর্যাপদ","মঙ্গলকাব্য","গীতাঞ্জলি"],correct:1,why:"চর্যাপদ বাংলা ভাষার প্রাচীনতম প্রাপ্ত সাহিত্যিক নিদর্শন।"},
- {q:"চর্যাপদ কে আবিষ্কার করেন?",options:["রবীন্দ্রনাথ ঠাকুর","বঙ্কিমচন্দ্র","হরপ্রসাদ শাস্ত্রী","ঈশ্বরচন্দ্র"],correct:2,why:"হরপ্রসাদ শাস্ত্রী ১৯০৭ সালে নেপাল থেকে চর্যাপদ আবিষ্কার করেন।"},
- {q:"বাংলাদেশের জাতীয় কবি কে?",options:["জসীমউদ্দীন","কাজী নজরুল ইসলাম","রবীন্দ্রনাথ ঠাকুর","সুকান্ত ভট্টাচার্য"],correct:1,why:"কাজী নজরুল ইসলাম বাংলাদেশের জাতীয় কবি।"},
- {q:"বাংলাদেশের স্বাধীনতা দিবস কবে?",options:["১৬ ডিসেম্বর","২১ ফেব্রুয়ারি","২৬ মার্চ","৭ মার্চ"],correct:2,why:"২৬ মার্চ বাংলাদেশের স্বাধীনতা দিবস।"},
- {q:"বাংলা বর্ণমালায় স্বরবর্ণ কয়টি?",options:["১০টি","১১টি","১২টি","১৩টি"],correct:1,why:"প্রচলিত বাংলা বর্ণমালায় স্বরবর্ণ ১১টি।"}
+const TOPICS = [
+{subject:'বাংলা',chapter:'গদ্য ও পদ্য',title:'লেখক পরিচিতি, মূলভাব ও শব্দার্থ',note:'পাঠ্যবইয়ের প্রতিটি গদ্য-পদ্যের লেখক, বিষয়বস্তু, শব্দার্থ ও মূলভাব পড়ো।'},
+{subject:'বাংলা',chapter:'সহপাঠ',title:'উপন্যাস ও নাটকের চরিত্র বিশ্লেষণ',note:'চরিত্র, ঘটনা, প্রেক্ষাপট ও মূল বক্তব্য অনুশীলন করো।'},
+{subject:'ইংরেজি',chapter:'Reading',title:'Reading comprehension',note:'Passage বুঝে তথ্য খোঁজা, vocabulary ও প্রশ্নের উত্তর অনুশীলন করো।'},
+{subject:'ICT',chapter:'সংখ্যা পদ্ধতি',title:'Number system ও conversion',note:'Binary, Decimal, Octal, Hexadecimal রূপান্তর অনুশীলন করো।'},
+{subject:'পৌরনীতি ও সুশাসন',chapter:'রাষ্ট্র ও সরকার',title:'রাষ্ট্রের উপাদান ও সরকারের ধারণা',note:'সংজ্ঞা, বৈশিষ্ট্য ও উদাহরণ পাঠ্যবই থেকে শিখো।'},
+{subject:'যুক্তিবিদ্যা',chapter:'বচন',title:'বচনের শ্রেণিবিভাগ',note:'বচনের ধরন ও উদাহরণ অনুশীলন করো।'},
+{subject:'অর্থনীতি',chapter:'চাহিদা ও যোগান',title:'চাহিদার সূত্র ও নির্ধারক',note:'সংজ্ঞা, সূত্র, ব্যতিক্রম ও রেখাচিত্র অনুশীলন করো।'}
 ];
-let qi=0,answers=[],lastScore=null;
-function renderQuiz(){
- const el=document.getElementById("quizContent");
- if(qi>=questions.length){showResult();return;}
- const q=questions[qi],selected=answers[qi];
- el.innerHTML=`<p class="muted">প্রশ্ন ${qi+1} / ${questions.length}</p>
- <div class="progress"><i style="width:${(qi+1)/questions.length*100}%"></i></div>
- <div class="question">${q.q}</div>
- ${q.options.map((o,i)=>`<button class="option ${selected===i?"selected":""}" onclick="selectAnswer(${i})" ${selected!==undefined?"disabled":""}>${["ক","খ","গ","ঘ"][i]}) ${o}</button>`).join("")}
- <div class="feedback ${selected!==undefined?(selected===q.correct?"good":"bad"):""}" style="${selected!==undefined?"display:block":""}">${selected!==undefined?(selected===q.correct?"সঠিক উত্তর! ":"ভুল উত্তর। ")+q.why:""}</div>
- <div style="display:flex;gap:9px;margin-top:15px"><button class="soft" onclick="prevQ()" ${qi===0?"disabled":""}>Previous</button><button class="primary" onclick="nextQ()" ${selected===undefined?"disabled":""}>${qi===questions.length-1?"ফলাফল":"Next"}</button></div>`;
-}
-function selectAnswer(i){if(answers[qi]!==undefined)return;answers[qi]=i;renderQuiz();}
-function prevQ(){if(qi>0){qi--;renderQuiz();}}
-function nextQ(){if(answers[qi]===undefined)return;qi++;renderQuiz();}
-function showResult(){
- lastScore=answers.filter((a,i)=>a===questions[i].correct).length;
- document.getElementById("profileScore").textContent=`সর্বশেষ
+const QUIZ_QUESTIONS = [
+{q:'বাংলা ভাষার আদি নিদর্শন কোনটি?',options:['শ্রীকৃষ্ণকীর্তন','চর্যাপদ','মঙ্গলকাব্য','গীতাঞ্জলি'],correct:1,why:'চর্যাপদ বাংলা ভাষার প্রাচীনতম প্রাপ্ত সাহিত্যিক নিদর্শন।'},
+{q:'চর্যাপদ কে আবিষ্কার করেন?',options:['রবীন্দ্রনাথ ঠাকুর','বঙ্কিমচন্দ্র','হরপ্রসাদ শাস্ত্রী','ঈশ্বরচন্দ্র'],correct:2,why:'হরপ্রসাদ শাস্ত্রী ১৯০৭ সালে নেপাল থেকে চর্যাপদ আবিষ্কার করেন।'},
+{q:'বাংলাদেশের জাতীয় কবি কে?',options:['জসীমউদ্দীন','কাজী নজরুল ইসলাম','রবীন্দ্রনাথ ঠাকুর','সুকান্ত ভট্টাচার্য'],correct:1,why:'কাজী নজরুল ইসলাম বাংলাদেশের জাতীয় কবি।'},
+{q:'বাংলাদেশের স্বাধীনতা দিবস কবে?',options:['১৬ ডিসেম্বর','২১ ফেব্রুয়ারি','২৬ মার্চ','৭ মার্চ'],correct:2,why:'২৬ মার্চ বাংলাদেশের স্বাধীনতা দিবস।'},
+{q:'বাংলা বর্ণমালায় স্বরবর্ণ কয়টি?',options:['১০টি','১১টি','১২টি','১৩টি'],correct:1,why:'প্রচলিত বাংলা বর্ণমালায় স্বরবর্ণ ১১টি।'}
+];
+const CQ_QUESTIONS = [
+{subject:'পৌরনীতি ও সুশাসন',chapter:'নাগরিকতা',stem:'একজন নাগরিক রাষ্ট্রের আইন মেনে চলে এবং রাষ্ট্রের উন্নয়নে অংশগ্রহণ করে।',parts:['ক. নাগরিক কাকে বলে?','খ. সুশাসন বলতে কী বোঝায়?','গ. উদ্দীপকে নাগরিকের কোন দায়িত্বের পরিচয় পাওয়া যায়? ব্যাখ্যা করো।','ঘ. রাষ্ট্রের উন্নয়নে নাগরিকের দায়িত্বের গুরুত্ব বিশ্লেষণ করো।'],answer:'এটি অনুশীলনের নমুনা প্রশ্ন। উত্তর লেখার সময় পাঠ্যবইয়ের সংজ্ঞা, ব্যাখ্যা, উদ্দীপকের সঙ্গে সম্পর্ক এবং যুক্তিসহ বিশ্লেষণ যুক্ত করো।'}
+];
+const BOARD_QUESTIONS = [
+{id:1001,type:'MCQ',subject:'পৌরনীতি ও সুশাসন',chapter:'রাষ্ট্র ও সরকার',board:'কুমিল্লা',year:2025,question:'রাষ্ট্রের অপরিহার্য উপাদান কয়টি?',options:['২টি','৩টি','৪টি','৫টি'],correct:2,answer:'রাষ্ট্রের চারটি উপাদান: জনসমষ্টি, নির্দিষ্ট ভূখণ্ড, সরকার ও সার্বভৌমত্ব।',sample:true},
+{id:1002,type:'CQ',subject:'অর্থনীতি',chapter:'চাহিদা ও যোগান',board:'ঢাকা',year:2024,question:'চাহিদা কী? চাহিদার নির্ধারকগুলো ব্যাখ্যা করো।',answer:'এটি অনুশীলনের নমুনা CQ। প্রকৃত বোর্ড প্রশ্ন হিসেবে যাচাই করা হয়নি।',sample:true}
+];
+/* DATABASE ZONE END */
+renderSubjects();renderTopics();renderCQ();updateSuggestionFields();setBoardType('MCQ');
+</script>
+</body>
+</html>
