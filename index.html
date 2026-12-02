@@ -135,7 +135,34 @@ measurementId: "G-QQKT2J1LKY"
 };
  
 const app = initializeApp(firebaseConfig);
+<button class="nav" data-page="chat" onclick="show('chat')">
+<b>💬</b>
+চ্যাট
+</button>
+   <section id="chat" class="view">
  
+<div class="section-head">
+<h2>💬 Global Chat</h2>
+</div>
+ 
+<div class="panel">
+ 
+<p class="muted">
+এখানে শিক্ষার্থীরা আলোচনা করবে
+</p>
+ 
+<input
+class="field"
+placeholder="Message"
+>
+ 
+<button class="primary">
+Send
+</button>
+ 
+</div>
+ 
+</section>
 </script>
 </body>
 </html>
